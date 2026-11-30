@@ -1,0 +1,6 @@
+{
+  "name": "Youngs Films - Premium Photography & Cinematic Wedding Films",
+  "description": "Luxury photography and filmmaking studio specializing in grand weddings, pre-weddings, candid storytelling, and cinematic productions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

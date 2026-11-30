@@ -1,0 +1,59 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldLinear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#fdf0cd" />
+      <stop offset="30%" stopColor="#dfb76c" />
+      <stop offset="70%" stopColor="#c59844" />
+      <stop offset="100%" stopColor="#966b26" />
+    </linearGradient>
+    <linearGradient id="goldShine" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stopColor="#c59844" />
+      <stop offset="50%" stopColor="#fff2d6" />
+      <stop offset="100%" stopColor="#c59844" />
+    </linearGradient>
+    <linearGradient id="metallicDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#2c2c36" />
+      <stop offset="40%" stopColor="#17171d" />
+      <stop offset="100%" stopColor="#0a0a0d" />
+    </linearGradient>
+    <linearGradient id="metallicBevel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stopColor="#4a4a58" />
+      <stop offset="100%" stopColor="#111116" />
+    </linearGradient>
+    <radialGradient id="lensGlass" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stopColor="#254b6b" />
+      <stop offset="45%" stopColor="#0f2033" />
+      <stop offset="75%" stopColor="#070d14" />
+      <stop offset="100%" stopColor="#000000" />
+    </radialGradient>
+    <radialGradient id="lensFlare" cx="30%" cy="30%" r="35%">
+      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.8" />
+      <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.3" />
+      <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+    </radialGradient>
+    <filter id="logoShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" floodColor="#000000" floodOpacity="0.9" />
+    </filter>
+  </defs>
+  <path d="M 32 60 L 32 32 L 60 32" stroke="#27272e" strokeWidth="3.5" strokeLinecap="square" />
+  <path d="M 32 46 L 32 32 L 46 32" stroke="url(#goldLinear)" strokeWidth="3.5" strokeLinecap="square" />
+  <path d="M 168 140 L 168 168 L 140 168" stroke="#27272e" strokeWidth="3.5" strokeLinecap="square" />
+  <path d="M 168 154 L 168 168 L 154 168" stroke="url(#goldLinear)" strokeWidth="3.5" strokeLinecap="square" />
+  <g filter="url(#logoShadow)">
+    <path d="M 45 42 L 72 42 L 95 86 L 75 106 Z" fill="url(#metallicDark)" stroke="url(#metallicBevel)" strokeWidth="1.5" />
+    <path d="M 125 42 L 154 42 C 145 42 120 70 102 96 L 90 120 C 88 123 86 128 86 134 C 86 156 68 168 50 168 C 32 168 20 152 20 134 C 20 114 36 98 56 98 C 66 98 75 102 82 108 L 100 80 L 80 42 Z" fill="url(#metallicDark)" stroke="url(#metallicBevel)" strokeWidth="1.5" />
+    <path d="M 98 56 L 156 56 C 160 56 162 58 160 62 L 150 78 C 148 81 145 82 140 82 L 108 82 Z" fill="url(#metallicDark)" stroke="url(#metallicBevel)" strokeWidth="1.5" />
+    <path d="M 104 94 L 140 94 C 144 94 146 97 144 101 L 136 114 C 134 118 130 120 125 120 L 116 120 C 116 135 116 148 116 166 L 96 166 C 96 150 96 130 96 112 Z" fill="url(#metallicDark)" stroke="url(#metallicBevel)" strokeWidth="1.5" />
+    <path d="M 46 43 L 71 43" stroke="url(#goldShine)" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M 126 43 L 153 43" stroke="url(#goldShine)" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M 99 57 L 155 57" stroke="url(#goldShine)" strokeWidth="1.2" strokeLinecap="round" />
+    <circle cx="58" cy="132" r="28" fill="#121216" stroke="url(#goldLinear)" strokeWidth="2.5" />
+    <circle cx="58" cy="132" r="23" fill="#08080a" stroke="#2b2b36" strokeWidth="2" />
+    <circle cx="58" cy="132" r="19" fill="#020203" stroke="#1f1f26" strokeWidth="1.5" />
+    <circle cx="58" cy="132" r="15" fill="url(#lensGlass)" />
+    <circle cx="58" cy="132" r="10" stroke="url(#goldLinear)" strokeWidth="1" strokeDasharray="3 2" fill="none" opacity="0.7" />
+    <circle cx="58" cy="132" r="6" fill="#03080e" />
+    <ellipse cx="53" cy="126" rx="6" ry="3.5" fill="url(#lensFlare)" transform="rotate(-30 53 126)" />
+    <circle cx="63" cy="138" r="1.5" fill="#ffffff" opacity="0.6" />
+  </g>
+</svg>
