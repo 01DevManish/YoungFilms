@@ -26,7 +26,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export const WhyChooseUs: React.FC = () => {
   return (
-    <section id="why-us" className="py-24 sm:py-32 bg-[#0a0a0e] relative overflow-hidden border-t border-zinc-900">
+    <section id="why-us" className="theme-light py-16 sm:py-24 lg:py-32 bg-[#0a0a0e] relative overflow-hidden border-t border-zinc-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

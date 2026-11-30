@@ -17,7 +17,7 @@ export const CTA: React.FC<CTAProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <section className="py-24 sm:py-32 relative overflow-hidden bg-gradient-to-b from-[#08080a] via-[#121218] to-[#08080a] border-y border-zinc-900">
+    <section className="py-16 sm:py-24 lg:py-32 relative overflow-hidden bg-gradient-to-b from-[#08080a] via-[#121218] to-[#08080a] border-y border-zinc-900">
       {/* Background Cinematic Visual with Deep Gradient Overlays */}
       <div className="absolute inset-0 z-0">
         <img

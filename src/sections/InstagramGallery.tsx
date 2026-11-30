@@ -4,7 +4,7 @@ import { INSTAGRAM_POSTS, STUDIO_CONFIG } from '../data/config';
 
 export const InstagramGallery: React.FC = () => {
   return (
-    <section id="instagram" className="py-24 sm:py-32 bg-[#08080a] relative overflow-hidden">
+    <section id="instagram" className="py-16 sm:py-24 lg:py-32 bg-[#08080a] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

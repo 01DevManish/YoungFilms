@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
             href="#contact"
             onClick={(e) => handleNavClick(e, '#contact')}
             data-cursor
-            className="group inline-flex items-center gap-4 sm:gap-8 font-cormorant font-semibold text-white hover:text-[#dfb76c] transition-colors duration-500 text-[17vw] sm:text-[12vw] lg:text-[10rem] leading-[0.9]"
+            className="group inline-flex items-center gap-4 sm:gap-8 font-cormorant font-semibold text-white hover:text-[#dfb76c] transition-colors duration-500 text-[15vw] sm:text-[12vw] lg:text-[10rem] leading-[0.9]"
           >
             <span>Let&rsquo;s Talk</span>
             <span className="shrink-0 w-[0.5em] h-[0.5em] rounded-full border-2 border-current flex items-center justify-center group-hover:bg-[#dfb76c] group-hover:text-black group-hover:rotate-45 transition-all duration-500">

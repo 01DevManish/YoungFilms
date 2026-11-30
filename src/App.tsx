@@ -101,7 +101,7 @@ export default function App() {
         <Services onOpenBooking={handleOpenBooking} />
 
         {/* Auto-scrolling photo reel (client work) */}
-        <div className="py-12 sm:py-16 bg-[#08080a] space-y-4 sm:space-y-6 overflow-hidden">
+        <div className="theme-light py-10 sm:py-16 space-y-4 sm:space-y-6 overflow-hidden">
           <ImageMarquee speed={70} images={PORTFOLIO_DATA.map((p) => ({ src: p.imageUrl, alt: p.title }))} />
           <ImageMarquee speed={80} reverse images={[...PORTFOLIO_DATA].reverse().map((p) => ({ src: p.imageUrl, alt: p.title }))} />
         </div>

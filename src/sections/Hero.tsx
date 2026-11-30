@@ -72,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenVideoModal }) =
         </motion.div>
 
         {/* Main Headline */}
-        <h1 className="font-cormorant text-[16vw] sm:text-[13vw] lg:text-[11vw] xl:text-[10.5rem] font-semibold uppercase tracking-tighter text-white leading-[0.88] mb-8 drop-shadow-2xl">
+        <h1 className="font-cormorant text-[12.5vw] sm:text-[12vw] lg:text-[11vw] xl:text-[10.5rem] font-semibold uppercase tracking-tighter text-white leading-[0.88] mb-8 drop-shadow-2xl">
           <span className="block"><WordReveal text="We Capture" delay={0.45} /></span>
           <span className="block"><WordReveal text="Your Story." delay={0.85} className="italic font-light gold-gradient-text whitespace-nowrap" /></span>
         </h1>

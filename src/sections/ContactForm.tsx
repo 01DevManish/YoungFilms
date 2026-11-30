@@ -114,7 +114,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ preselectedService }) 
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-[#09090c] relative overflow-hidden">
+    <section id="contact" className="py-16 sm:py-24 lg:py-32 bg-[#09090c] relative overflow-hidden">
       {/* Background Lighting Glow */}
       <div className="absolute top-1/3 left-10 w-96 h-96 bg-[#dfb76c]/5 blur-[180px] rounded-full pointer-events-none" />
 

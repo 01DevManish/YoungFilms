@@ -33,7 +33,7 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
   ];
 
   return (
-    <section id="about" className="py-24 sm:py-32 bg-[#0a0a0d] relative overflow-hidden border-t border-zinc-900">
+    <section id="about" className="theme-light py-16 sm:py-24 lg:py-32 bg-[#0a0a0d] relative overflow-hidden border-t border-zinc-900">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 -right-40 w-96 h-96 bg-[#dfb76c]/5 blur-[150px] rounded-full pointer-events-none" />
 

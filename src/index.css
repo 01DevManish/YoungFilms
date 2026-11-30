@@ -109,3 +109,36 @@ html.lenis, html.lenis body { height: auto; }
   }
   .marquee-track { animation: none; }
 }
+
+/* ---------- Light panels (dark + white rhythm, OMK-style) ---------- */
+html, body { overflow-x: clip; }
+
+.theme-light {
+  background-color: #f4f1ea !important;
+  color: #0a0a0e;
+  border-radius: clamp(28px, 5vw, 64px);
+  margin: clamp(8px, 1.5vw, 20px) clamp(6px, 1.2vw, 18px);
+  border-top-width: 0 !important;
+}
+.theme-light .text-white, .theme-light .text-zinc-100, .theme-light .text-zinc-200 { color: #0a0a0e; }
+.theme-light .text-zinc-300 { color: #3f3f46; }
+.theme-light .text-zinc-400 { color: #52525b; }
+.theme-light .text-zinc-500 { color: #6b6b74; }
+.theme-light .text-\[\#dfb76c\], .theme-light .text-\[\#c49746\], .theme-light .text-\[\#fdf0cd\] { color: #8f6a1f; }
+.theme-light .gold-gradient-text { background-image: linear-gradient(135deg, #8a6218 0%, #c49746 50%, #8a6218 100%); }
+.theme-light [class*="bg-[#0"], .theme-light [class*="bg-zinc-9"], .theme-light [class*="bg-zinc-8"] { background-color: #ffffff; }
+.theme-light [class*="bg-white/"] { background-color: rgba(0, 0, 0, 0.04); }
+.theme-light .border-zinc-700, .theme-light .border-zinc-800, .theme-light .border-zinc-900 { border-color: #e2ddd0; }
+.theme-light [class*="border-white/"] { border-color: rgba(0, 0, 0, 0.1); }
+.theme-light .shadow-xl, .theme-light .shadow-2xl { --tw-shadow-color: rgba(0, 0, 0, 0.12); }
+/* text sitting on photos / dark overlays stays light */
+.theme-light [class*="bg-black"] .text-white, .theme-light [class*="from-black"] .text-white,
+.theme-light [class*="bg-black"].text-white { color: #ffffff; }
+.theme-light [class*="bg-black"] .text-zinc-300, .theme-light [class*="from-black"] .text-zinc-300,
+.theme-light [class*="bg-black"] .text-zinc-400, .theme-light [class*="from-black"] .text-zinc-400 { color: #d4d4d8; }
+.theme-light [class*="bg-black"] .text-\[\#dfb76c\], .theme-light [class*="from-black"] .text-\[\#dfb76c\] { color: #dfb76c; }
+
+/* touch devices: no sticky hover, tactile press feedback */
+@media (hover: none) {
+  .group:active { transform: scale(0.985); transition: transform 0.15s ease; }
+}

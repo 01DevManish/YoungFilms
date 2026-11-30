@@ -56,7 +56,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
   }, [mx, my]);
 
   return (
-    <section id="services" className="py-24 sm:py-32 bg-[#08080a] relative overflow-hidden">
+    <section id="services" className="py-16 sm:py-24 lg:py-32 bg-[#08080a] relative overflow-hidden">
       {/* Background Subtle Gradient */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-[#dfb76c]/5 blur-[160px] rounded-full pointer-events-none" />
 

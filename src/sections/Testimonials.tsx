@@ -26,7 +26,7 @@ export const Testimonials: React.FC = () => {
   const current = TESTIMONIALS_DATA[currentIndex];
 
   return (
-    <section id="testimonials" className="py-24 sm:py-32 bg-[#0a0a0e] relative overflow-hidden border-t border-zinc-900">
+    <section id="testimonials" className="theme-light py-16 sm:py-24 lg:py-32 bg-[#0a0a0e] relative overflow-hidden border-t border-zinc-900">
       {/* Background Ambience */}
       <div className="absolute top-1/2 left-1/4 w-80 h-80 bg-[#dfb76c]/5 blur-[160px] rounded-full pointer-events-none" />
 

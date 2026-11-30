@@ -43,7 +43,7 @@ export const VideoShowcase: React.FC<VideoShowcaseProps> = ({
   };
 
   return (
-    <section id="films" className="py-24 sm:py-32 bg-[#08080a] relative overflow-hidden">
+    <section id="films" className="py-16 sm:py-24 lg:py-32 bg-[#08080a] relative overflow-hidden">
       {/* Subtle Background Glow */}
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#dfb76c]/5 blur-[180px] rounded-full pointer-events-none" />
 

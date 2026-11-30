@@ -16,7 +16,7 @@ interface ProcessProps {
 
 export const Process: React.FC<ProcessProps> = ({ onOpenBooking }) => {
   return (
-    <section id="process" className="py-24 sm:py-32 bg-[#08080a] relative overflow-hidden">
+    <section id="process" className="py-16 sm:py-24 lg:py-32 bg-[#08080a] relative overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#dfb76c]/5 blur-[200px] rounded-full pointer-events-none" />
 
@@ -48,10 +48,10 @@ export const Process: React.FC<ProcessProps> = ({ onOpenBooking }) => {
             {PROCESS_STEPS.map((step, idx) => {
               const Icon = iconMap[step.iconName] || Sparkles;
               return (
+                <Reveal key={step.stepNumber} delay={(idx % 4) * 0.12} className="h-full">
                 <div
-                  key={step.stepNumber}
                   id={`process-step-${idx + 1}`}
-                  className="relative p-7 rounded-2xl bg-[#0e0e14] border border-zinc-800 hover:border-[#dfb76c]/60 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1.5 shadow-xl"
+                  className="h-full relative p-7 rounded-2xl bg-[#0e0e14] border border-zinc-800 hover:border-[#dfb76c]/60 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1.5 shadow-xl"
                 >
                   {/* Top Step Badge & Icon */}
                   <div>
@@ -86,6 +86,7 @@ export const Process: React.FC<ProcessProps> = ({ onOpenBooking }) => {
                     </div>
                   </div>
                 </div>
+                </Reveal>
               );
             })}
           </div>
