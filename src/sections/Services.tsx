@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
 import {
   Camera,
   Film,
@@ -13,6 +14,7 @@ import {
   Compass,
   ArrowRight,
   Plus,
+  ArrowUpRight,
 } from 'lucide-react';
 import { SERVICES_DATA } from '../data/config';
 import { ServiceItem } from '../types';
@@ -40,6 +42,18 @@ interface ServicesProps {
 
 export const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const [hovered, setHovered] = useState<ServiceItem | null>(null);
+
+  // Photo preview that follows the cursor over the list (desktop only)
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const px = useSpring(mx, { stiffness: 220, damping: 26 });
+  const py = useSpring(my, { stiffness: 220, damping: 26 });
+  useEffect(() => {
+    const move = (e: MouseEvent) => { mx.set(e.clientX + 28); my.set(e.clientY - 150); };
+    window.addEventListener('mousemove', move, { passive: true });
+    return () => window.removeEventListener('mousemove', move);
+  }, [mx, my]);
 
   return (
     <section id="services" className="py-24 sm:py-32 bg-[#08080a] relative overflow-hidden">
@@ -65,72 +79,54 @@ export const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
           </p>
         </Reveal>
 
-        {/* 11 Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {SERVICES_DATA.map((service, index) => {
-            const IconComponent = iconMap[service.iconName] || Camera;
-            return (
-              <Reveal key={service.id} delay={(index % 3) * 0.12} className="h-full">
-              <div
+        {/* Services list: big type rows, gold sweep on hover, photo follows cursor */}
+        <div className="border-t border-zinc-800" onMouseLeave={() => setHovered(null)}>
+          {SERVICES_DATA.map((service, index) => (
+            <Reveal key={service.id} delay={Math.min(index, 5) * 0.06} y={30}>
+              <button
+                type="button"
                 id={`service-card-${service.id}`}
-                className="h-full group relative hover:-translate-y-2 rounded-2xl overflow-hidden bg-[#0d0d12] border border-zinc-800/90 hover:border-[#dfb76c]/50 transition-all duration-500 flex flex-col justify-between shadow-xl hover:shadow-2xl hover:shadow-[#dfb76c]/5"
+                onClick={() => setSelectedService(service)}
+                onMouseEnter={() => setHovered(service)}
+                className="group relative w-full text-left border-b border-zinc-800 py-6 sm:py-9 px-2 sm:px-6 flex items-center gap-4 sm:gap-8 overflow-hidden cursor-pointer"
               >
-                {/* Service Card Top Media */}
-                <div className="relative h-60 w-full overflow-hidden">
-                  <img
-                    src={service.imageUrl}
-                    alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-90 group-hover:brightness-100"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d12] via-[#0d0d12]/40 to-transparent" />
-                  
-                  {/* Floating Top Left Category Tag */}
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-black/60 backdrop-blur-md text-[#dfb76c] border border-[#dfb76c]/30">
-                      <IconComponent className="w-3 h-3" />
-                      <span>{`0${index + 1}`}</span>
-                    </span>
-                  </div>
-                </div>
+                <span className="absolute inset-0 bg-[#dfb76c] origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]" />
+                <span className="relative font-mono text-xs sm:text-sm text-[#dfb76c] group-hover:text-black transition-colors duration-300 w-8">
+                  {`0${index + 1}`.slice(-2)}
+                </span>
+                <span className="relative flex-1 font-cormorant text-3xl sm:text-5xl lg:text-6xl font-semibold text-white group-hover:text-black group-hover:translate-x-4 transition-all duration-500">
+                  {service.title}
+                </span>
+                <span className="relative hidden md:block max-w-xs text-sm text-zinc-500 group-hover:text-black/70 transition-colors duration-300 line-clamp-2">
+                  {service.shortDescription}
+                </span>
+                <span className="relative shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-zinc-700 group-hover:border-black group-hover:bg-black text-zinc-400 group-hover:text-[#dfb76c] flex items-center justify-center transition-all duration-300 group-hover:rotate-45">
+                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                </span>
+              </button>
+            </Reveal>
+          ))}
+        </div>
 
-                {/* Service Card Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between -mt-6 relative z-10">
-                  <div>
-                    <h3 className="font-cormorant text-2xl font-bold text-white group-hover:text-[#dfb76c] transition-colors mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mb-4">
-                      {service.shortDescription}
-                    </p>
-                  </div>
-
-                  {/* Bottom Action */}
-                  <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between mt-auto">
-                    <button
-                      onClick={() => setSelectedService(service)}
-                      type="button"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#dfb76c] hover:text-white transition-colors cursor-pointer group/btn"
-                    >
-                      <span>Explore Service</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                    </button>
-
-                    <button
-                      onClick={() => setSelectedService(service)}
-                      type="button"
-                      aria-label={`View details of ${service.title}`}
-                      className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-400 group-hover:text-black group-hover:bg-[#dfb76c] group-hover:border-[#dfb76c] transition-all"
-                    >
-                      <Plus className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-              </Reveal>
-            );
-          })}
+        {/* Floating preview image */}
+        <div className="hidden lg:block pointer-events-none fixed top-0 left-0 z-30">
+          <motion.div style={{ x: px, y: py }}>
+            <AnimatePresence mode="wait">
+              {hovered && (
+                <motion.img
+                  key={hovered.id}
+                  src={hovered.imageUrl}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  initial={{ opacity: 0, scale: 0.85, rotate: -3 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.3 }}
+                  className="w-64 h-80 object-cover rounded-2xl shadow-2xl border border-[#dfb76c]/40"
+                />
+              )}
+            </AnimatePresence>
+          </motion.div>
         </div>
 
         {/* Bottom Custom Package Note */}

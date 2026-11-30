@@ -55,7 +55,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenVideoModal }) =
       </motion.div>
 
       {/* Hero Content */}
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 pb-20 flex flex-col items-center">
+      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 pb-20 flex flex-col items-center">
         
         {/* Emblem Focus Header Tag */}
         <motion.div
@@ -72,9 +72,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenVideoModal }) =
         </motion.div>
 
         {/* Main Headline */}
-        <h1 className="font-cormorant text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-tight text-white leading-[0.95] mb-8 drop-shadow-2xl">
-          <WordReveal text="We Capture" delay={0.45} />{' '}
-          <WordReveal text="Your Story." delay={0.85} className="italic font-light gold-gradient-text whitespace-nowrap" />
+        <h1 className="font-cormorant text-[16vw] sm:text-[13vw] lg:text-[11vw] xl:text-[10.5rem] font-semibold uppercase tracking-tighter text-white leading-[0.88] mb-8 drop-shadow-2xl">
+          <span className="block"><WordReveal text="We Capture" delay={0.45} /></span>
+          <span className="block"><WordReveal text="Your Story." delay={0.85} className="italic font-light gold-gradient-text whitespace-nowrap" /></span>
         </h1>
 
         {/* Subheading */}

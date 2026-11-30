@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, MessageCircle, Calendar } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { STUDIO_CONFIG } from '../data/config';
 import { YoungFilmsLogo } from './YoungFilmsLogo';
 import { LuxuryButton } from './LuxuryButton';
@@ -12,6 +13,13 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    return () => { document.documentElement.style.overflow = prev; };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -132,41 +140,41 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
         </div>
       </header>
 
-      {/* Mobile Drawer / Overlay */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden" id="mobile-menu-drawer">
-          <div
-            className="fixed inset-0 bg-black/85 backdrop-blur-md transition-opacity"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="fixed inset-y-0 right-0 max-w-xs w-full bg-[#0d0d12] border-l border-zinc-800 p-6 flex flex-col justify-between shadow-2xl z-50">
-            <div>
-              <div className="flex items-center justify-between pb-6 border-b border-zinc-800">
-                <YoungFilmsLogo size="sm" />
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-900"
-                  aria-label="Close menu"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="py-6 flex flex-col space-y-2">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.name}
+      {/* Fullscreen Menu Overlay (mobile / tablet) */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-menu-drawer"
+            className="fixed inset-0 z-40 lg:hidden bg-[#08080a] flex flex-col justify-between pt-24 pb-8 px-6 overflow-y-auto"
+            initial={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 40px) 40px)' }}
+            exit={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
+            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <nav className="flex flex-col" aria-label="Mobile Navigation">
+              {navLinks.map((link, i) => (
+                <div key={link.name} className="overflow-hidden border-b border-zinc-900">
+                  <motion.a
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="px-3 py-2 text-xs font-semibold uppercase tracking-widest text-zinc-300 hover:text-[#dfb76c] hover:bg-zinc-900/80 rounded-xl transition-colors"
+                    initial={{ y: '110%' }}
+                    animate={{ y: 0, transition: { delay: 0.3 + i * 0.05, duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
+                    exit={{ y: '110%', transition: { duration: 0.2 } }}
+                    className="flex items-baseline gap-4 py-3 font-cormorant text-5xl sm:text-6xl font-semibold text-white hover:text-[#dfb76c] transition-colors"
                   >
+                    <span className="font-mono text-xs text-[#dfb76c]">{`0${i + 1}`}</span>
                     {link.name}
-                  </a>
-                ))}
-              </div>
-            </div>
+                  </motion.a>
+                </div>
+              ))}
+            </nav>
 
-            <div className="space-y-3 pt-6 border-t border-zinc-800">
+            <motion.div
+              className="space-y-3 pt-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0, transition: { delay: 0.8 } }}
+              exit={{ opacity: 0 }}
+            >
               <LuxuryButton
                 onClick={() => {
                   setMobileMenuOpen(false);
@@ -177,7 +185,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               >
                 Book Your Date
               </LuxuryButton>
-
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
@@ -188,7 +195,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 <MessageCircle className="w-4 h-4 text-[#25D366]" />
                 <span>WhatsApp Enquiry</span>
               </button>
-
               <a
                 href={`tel:${STUDIO_CONFIG.contact.phoneRaw}`}
                 className="w-full py-2 text-center text-xs text-zinc-400 hover:text-zinc-200 flex items-center justify-center gap-1.5"
@@ -196,10 +202,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 <Phone className="w-3.5 h-3.5 text-[#dfb76c]" />
                 <span>{STUDIO_CONFIG.contact.phoneDisplay}</span>
               </a>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

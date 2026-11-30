@@ -1,5 +1,6 @@
 import React from 'react';
-import { Instagram, Youtube, MessageCircle, Mail, Phone, MapPin, ArrowUp, Heart } from 'lucide-react';
+import { Instagram, Youtube, MessageCircle, Mail, Phone, MapPin, ArrowUp, Heart, ArrowUpRight } from 'lucide-react';
+import { Reveal } from './motion/Reveal';
 import { STUDIO_CONFIG, SERVICES_DATA } from '../data/config';
 import { YoungFilmsLogo } from './YoungFilmsLogo';
 import { Marquee } from './motion/Marquee';
@@ -21,6 +22,22 @@ export const Footer: React.FC = () => {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-40 bg-[#dfb76c]/5 blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Giant "Let's Talk" CTA */}
+        <Reveal className="pb-16 mb-16 border-b border-zinc-900">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#dfb76c] mb-4">Have a date in mind?</p>
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, '#contact')}
+            data-cursor
+            className="group inline-flex items-center gap-4 sm:gap-8 font-cormorant font-semibold text-white hover:text-[#dfb76c] transition-colors duration-500 text-[17vw] sm:text-[12vw] lg:text-[10rem] leading-[0.9]"
+          >
+            <span>Let&rsquo;s Talk</span>
+            <span className="shrink-0 w-[0.5em] h-[0.5em] rounded-full border-2 border-current flex items-center justify-center group-hover:bg-[#dfb76c] group-hover:text-black group-hover:rotate-45 transition-all duration-500">
+              <ArrowUpRight className="w-[0.25em] h-[0.25em]" />
+            </span>
+          </a>
+        </Reveal>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-zinc-900">
           
           {/* Brand Info & Vision */}
@@ -165,6 +182,15 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+      </div>
+
+      {/* Giant outlined ticker */}
+      <div className="mt-14 pt-6 border-t border-zinc-900">
+        <Marquee
+          className="font-cormorant text-[18vw] sm:text-[12vw] font-semibold uppercase leading-none text-outline"
+          items={['Youngs Films', 'Fueled by Creativity', 'Timeless Stories']}
+          speed={60}
+        />
       </div>
     </footer>
   );
