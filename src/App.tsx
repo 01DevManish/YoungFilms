@@ -14,6 +14,11 @@ import { ContactForm } from './sections/ContactForm';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { AvailabilityModal } from './components/AvailabilityModal';
+import { SmoothScroll } from './components/motion/SmoothScroll';
+import { ScrollProgress } from './components/motion/ScrollProgress';
+import { CustomCursor } from './components/motion/CustomCursor';
+import { Marquee } from './components/motion/Marquee';
+import { scrollToElement } from './components/motion/smoothScroll';
 
 export default function App() {
   const [isAvailabilityModalOpen, setIsAvailabilityModalOpen] = useState(false);
@@ -27,24 +32,23 @@ export default function App() {
 
   const handleNavigateToFullForm = () => {
     setIsAvailabilityModalOpen(false);
-    const contactElement = document.getElementById('contact');
-    if (contactElement) {
-      contactElement.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToElement(document.getElementById('contact'));
   };
 
   const handleOpenReelModal = (filmId?: string) => {
     if (filmId) {
       setSelectedFilmId(filmId);
     }
-    const filmsElement = document.getElementById('films');
-    if (filmsElement) {
-      filmsElement.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToElement(document.getElementById('films'));
   };
 
   return (
     <div className="min-h-screen bg-[#08080a] text-[#f4f4f5] flex flex-col font-sans selection:bg-[#dfb76c]/30 selection:text-[#fef08a]">
+      {/* Motion layer: smooth scroll, progress bar, cursor */}
+      <SmoothScroll />
+      <ScrollProgress />
+      <CustomCursor />
+
       {/* Fixed Sticky Header Navigation */}
       <Navbar onOpenBooking={handleOpenBooking} />
 
@@ -55,6 +59,15 @@ export default function App() {
           onOpenBooking={handleOpenBooking}
           onOpenVideoModal={handleOpenReelModal}
         />
+
+        {/* Marquee ticker band */}
+        <div className="border-y border-zinc-900 bg-[#0a0a0e] py-6 sm:py-8">
+          <Marquee
+            className="font-cormorant text-4xl sm:text-6xl lg:text-7xl font-semibold uppercase text-outline"
+            items={['Weddings', 'Cinematic Films', 'Pre-Wedding', 'Candid Stories', 'Drone Cinematography', 'Destination Shoots']}
+            speed={45}
+          />
+        </div>
 
         {/* 2. Intro / About Section */}
         <About onOpenBooking={handleOpenBooking} />

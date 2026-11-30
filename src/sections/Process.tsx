@@ -1,6 +1,7 @@
 import React from 'react';
 import { MessageSquare, CalendarCheck, Camera, Sparkles, CheckCircle } from 'lucide-react';
 import { PROCESS_STEPS } from '../data/config';
+import { Reveal } from '../components/motion/Reveal';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   MessageSquare,
@@ -22,7 +23,7 @@ export const Process: React.FC<ProcessProps> = ({ onOpenBooking }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20 sm:mb-24">
+        <Reveal className="text-center max-w-3xl mx-auto mb-20 sm:mb-24">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="h-[1px] w-6 bg-[#dfb76c]" />
             <span className="text-xs uppercase tracking-[0.25em] text-[#dfb76c] font-semibold">
@@ -36,7 +37,7 @@ export const Process: React.FC<ProcessProps> = ({ onOpenBooking }) => {
           <p className="text-sm sm:text-base text-zinc-400 font-light max-w-2xl mx-auto">
             From our initial intimate conversation to the delivery of your signature 4K cinema master and heirloom albums, our process is seamless and stress-free.
           </p>
-        </div>
+        </Reveal>
 
         {/* 4-Step Process Timeline */}
         <div className="relative">

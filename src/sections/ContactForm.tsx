@@ -17,6 +17,7 @@ import { STUDIO_CONFIG, FAQ_ITEMS } from '../data/config';
 import { EnquiryFormData } from '../types';
 import { LuxuryButton } from '../components/LuxuryButton';
 import { YoungFilmsLogo } from '../components/YoungFilmsLogo';
+import { Reveal } from '../components/motion/Reveal';
 
 interface ContactFormProps {
   preselectedService?: string;
@@ -120,7 +121,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ preselectedService }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 flex flex-col items-center">
+        <Reveal className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 flex flex-col items-center">
           <div className="mb-3">
             <YoungFilmsLogo variant="icon-only" size="sm" />
           </div>
@@ -137,7 +138,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ preselectedService }) 
           <p className="text-sm sm:text-base text-zinc-400 font-light max-w-2xl mx-auto">
             Tell us about your wedding dates, venues, and dreams. We will review our schedule and prepare a bespoke proposal within 24 hours.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           

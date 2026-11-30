@@ -18,6 +18,7 @@ import { SERVICES_DATA } from '../data/config';
 import { ServiceItem } from '../types';
 import { ServiceModal } from '../components/ServiceModal';
 import { LuxuryButton } from '../components/LuxuryButton';
+import { Reveal } from '../components/motion/Reveal';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Camera,
@@ -48,7 +49,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+        <Reveal className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="h-[1px] w-6 bg-[#dfb76c]" />
             <span className="text-xs uppercase tracking-[0.25em] text-[#dfb76c] font-semibold">
@@ -62,17 +63,17 @@ export const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
           <p className="text-sm sm:text-base text-zinc-400 font-light max-w-2xl mx-auto">
             From intimate royal vows to high-energy sangeet performances and cinematic pre-weddings across majestic landscapes, explore our specialized disciplines.
           </p>
-        </div>
+        </Reveal>
 
         {/* 11 Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {SERVICES_DATA.map((service, index) => {
             const IconComponent = iconMap[service.iconName] || Camera;
             return (
+              <Reveal key={service.id} delay={(index % 3) * 0.12} className="h-full">
               <div
-                key={service.id}
                 id={`service-card-${service.id}`}
-                className="group relative rounded-2xl overflow-hidden bg-[#0d0d12] border border-zinc-800/90 hover:border-[#dfb76c]/50 transition-all duration-500 flex flex-col justify-between shadow-xl hover:shadow-2xl hover:shadow-[#dfb76c]/5"
+                className="h-full group relative hover:-translate-y-2 rounded-2xl overflow-hidden bg-[#0d0d12] border border-zinc-800/90 hover:border-[#dfb76c]/50 transition-all duration-500 flex flex-col justify-between shadow-xl hover:shadow-2xl hover:shadow-[#dfb76c]/5"
               >
                 {/* Service Card Top Media */}
                 <div className="relative h-60 w-full overflow-hidden">
@@ -127,6 +128,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenBooking }) => {
                   </div>
                 </div>
               </div>
+              </Reveal>
             );
           })}
         </div>

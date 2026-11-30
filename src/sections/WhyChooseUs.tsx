@@ -10,6 +10,8 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { STUDIO_CONFIG, WHY_CHOOSE_PILLARS } from '../data/config';
+import { Reveal } from '../components/motion/Reveal';
+import { Counter } from '../components/motion/Counter';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Sparkles,
@@ -28,7 +30,7 @@ export const WhyChooseUs: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+        <Reveal className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="h-[1px] w-6 bg-[#dfb76c]" />
             <span className="text-xs uppercase tracking-[0.25em] text-[#dfb76c] font-semibold">
@@ -42,17 +44,17 @@ export const WhyChooseUs: React.FC = () => {
           <p className="text-sm sm:text-base text-zinc-400 font-light max-w-2xl mx-auto">
             We operate not as a commercial vendor, but as dedicated visual artisans committed to capturing your legacy with reverence, cinematic artistry, and discretion.
           </p>
-        </div>
+        </Reveal>
 
         {/* Stats Row */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {STUDIO_CONFIG.stats.map((stat, index) => (
+            <Reveal key={index} delay={index * 0.1}>
             <div
-              key={index}
-              className="p-6 rounded-2xl bg-[#0f0f15] border border-zinc-800 hover:border-[#dfb76c]/40 transition-all duration-300 text-center relative group"
+              className="h-full p-6 rounded-2xl bg-[#0f0f15] border border-zinc-800 hover:border-[#dfb76c]/40 transition-all duration-300 text-center relative group"
             >
               <div className="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold gold-gradient-text mb-2">
-                {stat.value}
+                <Counter value={stat.value} />
               </div>
               <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-white mb-1">
                 {stat.label}
@@ -63,18 +65,19 @@ export const WhyChooseUs: React.FC = () => {
               {/* Subtle bottom line */}
               <div className="w-12 h-[2px] bg-[#dfb76c]/30 mx-auto mt-4 group-hover:w-20 group-hover:bg-[#dfb76c] transition-all duration-300" />
             </div>
+            </Reveal>
           ))}
         </div>
 
         {/* 8 Feature Pillars Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {WHY_CHOOSE_PILLARS.map((pillar) => {
+          {WHY_CHOOSE_PILLARS.map((pillar, pIdx) => {
             const Icon = iconMap[pillar.iconName] || Sparkles;
             return (
+              <Reveal key={pillar.id} delay={(pIdx % 4) * 0.1} className="h-full">
               <div
-                key={pillar.id}
                 id={`pillar-${pillar.id}`}
-                className="p-6 rounded-2xl bg-[#0d0d12] border border-zinc-800/80 hover:border-[#dfb76c]/50 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-lg"
+                className="h-full p-6 rounded-2xl bg-[#0d0d12] border border-zinc-800/80 hover:border-[#dfb76c]/50 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-lg"
               >
                 <div>
                   {/* Top Icon & Tag */}
@@ -96,6 +99,7 @@ export const WhyChooseUs: React.FC = () => {
                   </p>
                 </div>
               </div>
+              </Reveal>
             );
           })}
         </div>

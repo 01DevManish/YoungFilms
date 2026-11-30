@@ -3,6 +3,7 @@ import { Menu, X, Phone, MessageCircle, Calendar } from 'lucide-react';
 import { STUDIO_CONFIG } from '../data/config';
 import { YoungFilmsLogo } from './YoungFilmsLogo';
 import { LuxuryButton } from './LuxuryButton';
+import { scrollToElement } from './motion/smoothScroll';
 
 interface NavbarProps {
   onOpenBooking: (serviceTitle?: string) => void;
@@ -40,10 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToElement(href);
   };
 
   const openWhatsApp = () => {

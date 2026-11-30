@@ -2,18 +2,17 @@ import React from 'react';
 import { Instagram, Youtube, MessageCircle, Mail, Phone, MapPin, ArrowUp, Heart } from 'lucide-react';
 import { STUDIO_CONFIG, SERVICES_DATA } from '../data/config';
 import { YoungFilmsLogo } from './YoungFilmsLogo';
+import { Marquee } from './motion/Marquee';
+import { scrollToElement, scrollToTop as lenisScrollTop } from './motion/smoothScroll';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    lenisScrollTop();
   };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToElement(href);
   };
 
   return (

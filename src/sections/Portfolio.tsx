@@ -3,6 +3,7 @@ import { Camera, MapPin, Eye, Filter, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/config';
 import { PortfolioCategory, PortfolioItem } from '../types';
 import { LightboxModal } from '../components/LightboxModal';
+import { Reveal } from '../components/motion/Reveal';
 
 const categories: PortfolioCategory[] = [
   'All',
@@ -31,7 +32,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenBooking }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <Reveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="h-[1px] w-6 bg-[#dfb76c]" />
             <span className="text-xs uppercase tracking-[0.25em] text-[#dfb76c] font-semibold">
@@ -45,7 +46,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenBooking }) => {
           <p className="text-sm sm:text-base text-zinc-400 font-light max-w-2xl mx-auto">
             Step inside our curated visual archives—celebrating royal traditions, unscripted tears, joyful laughter, and bespoke love stories across India and beyond.
           </p>
-        </div>
+        </Reveal>
 
         {/* Category Filter Pills */}
         <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 sm:pb-0 gap-2 sm:gap-3 mb-12 scrollbar-none">
@@ -73,8 +74,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenBooking }) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredItems.map((item, index) => {
             return (
+              <Reveal key={item.id} delay={(index % 3) * 0.1} y={50}>
               <div
-                key={item.id}
                 onClick={() => setSelectedPhotoIndex(index)}
                 id={`portfolio-item-${item.id}`}
                 className="group relative rounded-2xl overflow-hidden bg-zinc-900/80 border border-zinc-800/80 hover:border-[#dfb76c]/60 cursor-pointer transition-all duration-500 shadow-xl"
@@ -133,6 +134,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenBooking }) => {
                   </div>
                 </div>
               </div>
+              </Reveal>
             );
           })}
         </div>

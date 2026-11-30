@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { Play, ChevronDown, Sparkles } from 'lucide-react';
 import { STUDIO_CONFIG } from '../data/config';
 import { LuxuryButton } from '../components/LuxuryButton';
 import { YoungFilmsLogo } from '../components/YoungFilmsLogo';
+import { WordReveal } from '../components/motion/WordReveal';
+import { Counter } from '../components/motion/Counter';
+import { scrollToElement } from '../components/motion/smoothScroll';
 
 interface HeroProps {
   onOpenBooking: () => void;
@@ -12,30 +16,34 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenVideoModal }) => {
   const scrollToPortfolio = (e: React.MouseEvent) => {
     e.preventDefault();
-    const el = document.getElementById('portfolio');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToElement(document.getElementById('portfolio'));
   };
 
   const scrollToAbout = () => {
-    const el = document.getElementById('about');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToElement(document.getElementById('about'));
   };
+
+  // Parallax: background drifts slower than the page, content fades as you leave the hero
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '25%']);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
+  const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#08080a]"
     >
       {/* Background Cinematic Visual with Subtle Zoom Effect */}
-      <div className="absolute inset-0 z-0">
+      <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=90"
           alt="Youngs Films Luxury Wedding Cinematography"
-          className="w-full h-full object-cover object-center scale-105 animate-[pulse_12s_ease-in-out_infinite] opacity-40 md:opacity-50"
+          className="w-full h-full object-cover object-center animate-kenburns opacity-40 md:opacity-50"
           referrerPolicy="no-referrer"
           fetchPriority="high"
         />
@@ -44,35 +52,48 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenVideoModal }) =
         <div className="absolute inset-0 bg-radial from-transparent via-[#08080a]/40 to-[#08080a]" />
         {/* Subtle Warm Amber Atmospheric Glow */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#dfb76c]/10 blur-[130px] rounded-full pointer-events-none" />
-      </div>
+      </motion.div>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 pb-20 flex flex-col items-center">
+      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 pb-20 flex flex-col items-center">
         
         {/* Emblem Focus Header Tag */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/70 border border-[#dfb76c]/40 backdrop-blur-md mb-8 animate-fade-in shadow-xl">
+        <motion.div
+          initial={{ opacity: 0, y: -16, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, ease, delay: 0.2 }}
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/70 border border-[#dfb76c]/40 backdrop-blur-md mb-8 shadow-xl"
+        >
           <YoungFilmsLogo variant="icon-only" size="sm" className="w-5 h-5 -my-1" />
           <span className="h-3 w-[1px] bg-[#dfb76c]/40" />
           <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#fce9b8] font-medium">
             {STUDIO_CONFIG.heroHighlight}
           </span>
-        </div>
+        </motion.div>
 
         {/* Main Headline */}
         <h1 className="font-cormorant text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-tight text-white leading-[0.95] mb-8 drop-shadow-2xl">
-          We Capture{' '}
-          <span className="italic font-light gold-gradient-text block sm:inline">
-            Your Story.
-          </span>
+          <WordReveal text="We Capture" delay={0.45} />{' '}
+          <WordReveal text="Your Story." delay={0.85} className="italic font-light gold-gradient-text whitespace-nowrap" />
         </h1>
 
         {/* Subheading */}
-        <p className="max-w-2xl text-base sm:text-lg md:text-xl text-zinc-300 font-light leading-relaxed mb-12">
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease, delay: 1.2 }}
+          className="max-w-2xl text-base sm:text-lg md:text-xl text-zinc-300 font-light leading-relaxed mb-12"
+        >
           {STUDIO_CONFIG.subheading}
-        </p>
+        </motion.p>
 
         {/* Action Buttons with Best-in-Class PC & Mobile CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full sm:w-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease, delay: 1.4 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full sm:w-auto"
+        >
           {/* Main "Book Your Date" Luxury Button */}
           <LuxuryButton
             id="hero-book-date-btn"
@@ -107,14 +128,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenVideoModal }) =
               <span className="whitespace-nowrap">Watch Showreel</span>
             </button>
           )}
-        </div>
+        </motion.div>
 
         {/* Quick Highlights Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 mt-16 pt-10 border-t border-white/10 w-full max-w-4xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease, delay: 1.65 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 mt-16 pt-10 border-t border-white/10 w-full max-w-4xl text-center"
+        >
           {STUDIO_CONFIG.stats.map((stat, idx) => (
             <div key={idx} className="flex flex-col items-center">
               <span className="font-cormorant text-2xl sm:text-3xl lg:text-4xl font-bold text-[#dfb76c]">
-                {stat.value}
+                <Counter value={stat.value} />
               </span>
               <span className="text-xs uppercase tracking-wider text-zinc-300 mt-1 font-medium">
                 {stat.label}
@@ -124,8 +150,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenVideoModal }) =
               </span>
             </div>
           ))}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Elegant Scroll-Down Indicator */}
       <button

@@ -2,6 +2,7 @@ import React from 'react';
 import { Camera, Film, Sparkles, UserCheck, Check } from 'lucide-react';
 import { STUDIO_CONFIG } from '../data/config';
 import { LuxuryButton } from '../components/LuxuryButton';
+import { Reveal } from '../components/motion/Reveal';
 
 interface AboutProps {
   onOpenBooking: () => void;
@@ -40,7 +41,7 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Editorial Photo Collage */}
-          <div className="lg:col-span-6 relative">
+          <Reveal x={-50} y={0} duration={1.1} className="lg:col-span-6 relative">
             <div className="relative z-10 mx-auto max-w-md lg:max-w-none">
               {/* Main Editorial Image */}
               <div className="relative rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl group">
@@ -79,10 +80,10 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
 
             {/* Decorative Gold Frame Border */}
             <div className="absolute -top-4 -left-4 w-40 h-40 border-t-2 border-l-2 border-[#dfb76c]/40 rounded-tl-3xl pointer-events-none hidden sm:block" />
-          </div>
+          </Reveal>
 
           {/* Right Column: Narrative & 4 Pillars */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
+          <Reveal x={50} y={0} duration={1.1} delay={0.15} className="lg:col-span-6 flex flex-col justify-center">
             {/* Section Tag */}
             <div className="inline-flex items-center gap-2 mb-4">
               <span className="h-[1px] w-8 bg-[#dfb76c]" />
@@ -162,7 +163,7 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking }) => {
               </LuxuryButton>
             </div>
 
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

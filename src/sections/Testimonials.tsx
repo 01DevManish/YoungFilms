@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Star, ChevronLeft, ChevronRight, Quote, Heart, MapPin, Calendar, Sparkles } from 'lucide-react';
 import { TESTIMONIALS_DATA } from '../data/config';
+import { Reveal } from '../components/motion/Reveal';
 
 export const Testimonials: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -32,7 +33,7 @@ export const Testimonials: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+        <Reveal className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="h-[1px] w-6 bg-[#dfb76c]" />
             <span className="text-xs uppercase tracking-[0.25em] text-[#dfb76c] font-semibold">
@@ -49,7 +50,7 @@ export const Testimonials: React.FC = () => {
           <span className="inline-block text-[11px] text-zinc-500 uppercase tracking-widest mt-2">
             [Sample Client Reflections & Reviews]
           </span>
-        </div>
+        </Reveal>
 
         {/* Testimonial Showcase Card */}
         <div className="max-w-4xl mx-auto relative">
